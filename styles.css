@@ -1,16 +1,19 @@
 :root {
   color-scheme: light;
-  --rose-50: #fff1f6;
-  --rose-100: #ffe1ed;
-  --rose-200: #ffc3db;
-  --rose-400: #f263a4;
-  --rose-500: #df3f8d;
-  --rose-700: #9d195e;
-  --ink: #2a1421;
-  --muted: #7a5368;
-  --panel: rgba(255, 255, 255, 0.72);
-  --border: rgba(157, 25, 94, 0.16);
-  --shadow: 0 24px 80px rgba(157, 25, 94, 0.2);
+  --pink-50: #fff3fb;
+  --pink-100: #ffe0f3;
+  --pink-200: #ffc0e8;
+  --pink-400: #ff63bd;
+  --pink-500: #ff1493;
+  --pink-700: #b60063;
+  --hot-pink: #ff008a;
+  --magenta: #d900ff;
+  --gold: #ffd36e;
+  --ink: #351025;
+  --muted: #8a4a70;
+  --panel: rgba(255, 255, 255, 0.76);
+  --border: rgba(255, 20, 147, 0.28);
+  --shadow: 0 28px 90px rgba(255, 20, 147, 0.32);
 }
 
 * {
@@ -23,9 +26,39 @@ body {
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at top left, rgba(255, 195, 219, 0.95), transparent 34rem),
-    radial-gradient(circle at bottom right, rgba(242, 99, 164, 0.28), transparent 28rem),
-    linear-gradient(135deg, #fff7fb 0%, #ffe2ee 48%, #fff9fc 100%);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    radial-gradient(circle at 15% 18%, rgba(255, 211, 110, 0.7), transparent 13rem),
+    radial-gradient(circle at 84% 12%, rgba(217, 0, 255, 0.42), transparent 20rem),
+    radial-gradient(circle at 80% 82%, rgba(255, 0, 138, 0.5), transparent 23rem),
+    linear-gradient(135deg, #fff4fb 0%, #ffb2df 42%, #ff4caf 100%);
+  background-size: 42px 42px, 42px 42px, auto, auto, auto, auto;
+}
+
+body::before,
+body::after {
+  position: fixed;
+  z-index: -1;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: "Pacifico", cursive;
+  font-size: clamp(5rem, 16vw, 12rem);
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 18px 46px rgba(182, 0, 99, 0.2);
+}
+
+body::before {
+  content: "Glam";
+  top: 4vh;
+  right: 3vw;
+  transform: rotate(-9deg);
+}
+
+body::after {
+  content: "Pink";
+  bottom: 3vh;
+  left: 4vw;
+  transform: rotate(-7deg);
 }
 
 button {
@@ -48,10 +81,31 @@ button {
 .calculator,
 .history-panel {
   background: var(--panel);
-  border: 1px solid var(--border);
+  border: 2px solid rgba(255, 255, 255, 0.72);
   border-radius: 28px;
   box-shadow: var(--shadow);
   backdrop-filter: blur(22px);
+  position: relative;
+  overflow: hidden;
+}
+
+.calculator::before,
+.history-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), var(--gold), var(--hot-pink), rgba(255, 255, 255, 0.9));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 .calculator {
@@ -69,10 +123,10 @@ button {
 
 .eyebrow {
   margin: 0 0 5px;
-  color: var(--rose-700);
+  color: var(--pink-700);
   font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: 900;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
@@ -82,7 +136,12 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  color: var(--hot-pink);
+  font-family: "Pacifico", cursive;
+  font-size: clamp(2.05rem, 5vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.08;
+  text-shadow: 0 4px 0 #fff, 0 12px 28px rgba(255, 20, 147, 0.32);
 }
 
 h2 {
@@ -94,19 +153,25 @@ h2 {
   min-width: 44px;
   min-height: 44px;
   border-radius: 16px;
-  color: var(--rose-700);
-  background: var(--rose-100);
-  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--hot-pink), var(--magenta));
+  font-weight: 900;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58), 0 12px 28px rgba(255, 20, 147, 0.28);
 }
 
 .display {
   margin: 24px 0 18px;
   padding: 22px;
   border-radius: 22px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 225, 237, 0.7));
-  border: 1px solid var(--border);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.2) 38%, rgba(255, 20, 147, 0.18)),
+    linear-gradient(160deg, #fff, #ffe0f3);
+  border: 2px solid rgba(255, 255, 255, 0.86);
   text-align: right;
   overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 20, 147, 0.14),
+    inset 0 -22px 34px rgba(255, 20, 147, 0.08);
 }
 
 .expression,
@@ -129,6 +194,8 @@ h2 {
   font-size: clamp(2rem, 8vw, 3.65rem);
   font-weight: 800;
   line-height: 1;
+  color: var(--pink-700);
+  text-shadow: 0 3px 0 #fff;
 }
 
 .mode-row {
@@ -140,13 +207,14 @@ h2 {
   min-height: 40px;
   border-radius: 14px;
   color: var(--muted);
-  background: rgba(255, 255, 255, 0.68);
-  font-weight: 800;
+  background: rgba(255, 255, 255, 0.74);
+  font-weight: 900;
+  border: 1px solid rgba(255, 20, 147, 0.14);
 }
 
 .mode.is-active {
   color: #fff;
-  background: var(--rose-500);
+  background: linear-gradient(135deg, var(--hot-pink), var(--magenta));
 }
 
 .keypad {
@@ -160,10 +228,15 @@ h2 {
   min-height: 54px;
   border-radius: 18px;
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: inset 0 -2px 0 rgba(157, 25, 94, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 232, 246, 0.82)),
+    #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -4px 0 rgba(255, 20, 147, 0.12),
+    0 9px 18px rgba(182, 0, 99, 0.1);
   font-size: 1.02rem;
-  font-weight: 800;
+  font-weight: 900;
   transition:
     transform 160ms ease,
     background 160ms ease,
@@ -175,7 +248,7 @@ h2 {
 .icon-button:hover,
 .clear-history:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(157, 25, 94, 0.16);
+  box-shadow: 0 13px 28px rgba(255, 20, 147, 0.23);
 }
 
 .key:active,
@@ -188,18 +261,21 @@ h2 {
 .function,
 .scientific,
 .memory {
-  color: var(--rose-700);
-  background: var(--rose-100);
+  color: var(--pink-700);
+  background:
+    linear-gradient(180deg, #fff8fc, var(--pink-100)),
+    var(--pink-100);
 }
 
 .operator {
   color: #fff;
-  background: var(--rose-400);
+  background: linear-gradient(135deg, var(--pink-400), var(--hot-pink));
 }
 
 .equals {
   color: #fff;
-  background: linear-gradient(135deg, var(--rose-500), var(--rose-700));
+  background: linear-gradient(135deg, var(--gold), var(--hot-pink) 45%, var(--magenta));
+  box-shadow: 0 12px 26px rgba(255, 20, 147, 0.36);
 }
 
 .history-panel {
@@ -230,7 +306,7 @@ h2 {
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.7);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 224, 243, 0.7));
 }
 
 .history-expression {
@@ -241,7 +317,7 @@ h2 {
 
 .history-result {
   margin-top: 4px;
-  color: var(--rose-700);
+  color: var(--pink-700);
   font-size: 1.22rem;
   font-weight: 800;
   overflow-wrap: anywhere;

@@ -1,6 +1,6 @@
-# Calculadora Rosa Avancada
+# Calculadora Glam Rosa
 
-Uma calculadora web responsiva, com visual rosa, funcoes cientificas, historico, memoria e suporte ao teclado.
+Uma calculadora web responsiva com visual glam rosa inspirado em moda, brilho e uma estetica pop/fashion. O projeto usa HTML, CSS e JavaScript puro.
 
 ## Funcionalidades
 
@@ -10,6 +10,7 @@ Uma calculadora web responsiva, com visual rosa, funcoes cientificas, historico,
 - Historico salvo no navegador
 - Memoria `M+`, `M-`, `MR` e `MC`
 - Layout responsivo para celular e desktop
+- Visual glam com pink vibrante, brilho, bordas iluminadas e tipografia estilizada
 - Projeto 100% estatico com HTML, CSS e JavaScript
 
 ## Como usar
