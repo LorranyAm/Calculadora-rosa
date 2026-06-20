@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora Rosa Avancada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell" aria-label="Calculadora rosa avancada">
+      <section class="calculator" aria-label="Painel principal">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Pink Calc</p>
+            <h1>Calculadora Avancada</h1>
+          </div>
+          <button class="icon-button" id="toggle-history" type="button" aria-label="Mostrar historico">
+            <span aria-hidden="true">H</span>
+          </button>
+        </header>
+
+        <section class="display" aria-live="polite">
+          <div class="expression" id="expression">0</div>
+          <output class="result" id="result">0</output>
+        </section>
+
+        <div class="mode-row" role="group" aria-label="Modos da calculadora">
+          <button class="mode is-active" type="button" data-angle="DEG">DEG</button>
+          <button class="mode" type="button" data-angle="RAD">RAD</button>
+          <button class="mode" type="button" id="memory-recall">MR</button>
+          <button class="mode" type="button" id="memory-clear">MC</button>
+        </div>
+
+        <section class="keypad" aria-label="Teclado da calculadora">
+          <button class="key function" type="button" data-action="clear">AC</button>
+          <button class="key function" type="button" data-action="delete">DEL</button>
+          <button class="key function" type="button" data-token="%">%</button>
+          <button class="key operator" type="button" data-token="/">&divide;</button>
+
+          <button class="key scientific" type="button" data-token="sin(">sin</button>
+          <button class="key scientific" type="button" data-token="cos(">cos</button>
+          <button class="key scientific" type="button" data-token="tan(">tan</button>
+          <button class="key operator" type="button" data-token="*">&times;</button>
+
+          <button class="key scientific" type="button" data-token="sqrt(">&radic;</button>
+          <button class="key scientific" type="button" data-token="log(">log</button>
+          <button class="key scientific" type="button" data-token="ln(">ln</button>
+          <button class="key operator" type="button" data-token="-">&minus;</button>
+
+          <button class="key" type="button" data-token="7">7</button>
+          <button class="key" type="button" data-token="8">8</button>
+          <button class="key" type="button" data-token="9">9</button>
+          <button class="key operator" type="button" data-token="+">+</button>
+
+          <button class="key" type="button" data-token="4">4</button>
+          <button class="key" type="button" data-token="5">5</button>
+          <button class="key" type="button" data-token="6">6</button>
+          <button class="key scientific" type="button" data-token="^">x^y</button>
+
+          <button class="key" type="button" data-token="1">1</button>
+          <button class="key" type="button" data-token="2">2</button>
+          <button class="key" type="button" data-token="3">3</button>
+          <button class="key scientific" type="button" data-token="pi">&pi;</button>
+
+          <button class="key" type="button" data-token="0">0</button>
+          <button class="key" type="button" data-token=".">.</button>
+          <button class="key" type="button" data-token="(">(</button>
+          <button class="key" type="button" data-token=")">)</button>
+
+          <button class="key memory" type="button" id="memory-add">M+</button>
+          <button class="key memory" type="button" id="memory-subtract">M-</button>
+          <button class="key function" type="button" data-token="e">e</button>
+          <button class="key equals" type="button" data-action="equals">=</button>
+        </section>
+      </section>
+
+      <aside class="history-panel" id="history-panel" aria-label="Historico de calculos">
+        <div class="history-header">
+          <div>
+            <p class="eyebrow">Historico</p>
+            <h2>Ultimos calculos</h2>
+          </div>
+          <button class="clear-history" id="clear-history" type="button">Limpar</button>
+        </div>
+        <ol class="history-list" id="history-list"></ol>
+        <p class="empty-history" id="empty-history">Nenhum calculo ainda.</p>
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
